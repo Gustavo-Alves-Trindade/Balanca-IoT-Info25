@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<meta name="theme-color" content="#e8f6ff">
+
+<title>Balança Sinalizadora | IFPA</title>
+
+<style>
+
+:root {
+    --primary: #1686bd;
+    --secondary: #54b8e8;
+    --dark: #123b59;
+    --background: #edf8ff;
+    --white: #ffffff;
+    --muted: #7793a6;
+    --border: #dceef8;
+    --green: #20a56b;
+    --yellow: #e5a52d;
+    --red: #dc5555;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    min-height: 100vh;
+    padding-bottom: 90px;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: linear-gradient(135deg, #d7f0ff, #ffffff);
+    padding: 18px 18px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 53px;
+    height: 65px;
+    object-fit: contain;
+    background: white;
+    border-radius: 9px;
+}
+
+.brand h1 {
+    font-size: 17px;
+    color: var(--dark);
+}
+
+.brand p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.connection {
+    background: #e0f8ed;
+    color: #16834f;
+    padding: 8px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.connection span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #20b76b;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+/* CONTEÚDO */
+
+main {
+    padding: 20px 16px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.welcome {
+    margin-bottom: 20px;
+}
+
+.welcome h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 18px #367a9810;
+}
+
+.card-title {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.metric {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 13px;
+    min-width: 0;
+    box-shadow: 0 4px 15px #367a980b;
+}
+
+.metric-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.metric-value {
+    font-size: 27px;
+    font-weight: bold;
+    margin-top: 7px;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+}
+
+.metric-value small {
+    font-size: 13px;
+}
+
+/* NÍVEL DO GÁS */
+
+.level-container {
+    text-align: center;
+}
+
+.level-number {
+    font-size: 43px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.progress {
+    height: 15px;
+    background: #e8f1f6;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 17px 0 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 64%;
+    background: linear-gradient(90deg, #65c8ee, #1686bd);
+    border-radius: 20px;
+    transition: width .4s;
+}
+
+.level-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* STATUS */
+
+.status {
+    padding: 13px;
+    background: #e3f8ee;
+    color: #16834f;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.status.warning {
+    background: #fff4dc;
+    color: #a67517;
+}
+
+.status.danger {
+    background: #ffe9e9;
+    color: #c23c3c;
+}
+
+/* GRÁFICO */
+
+.chart-container {
+    width: 100%;
+    height: 190px;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* INFORMAÇÕES */
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.info-row span {
+    color: var(--muted);
+}
+
+.info-row strong {
+    text-align: right;
+}
+
+/* SIMULAÇÃO */
+
+input[type="range"] {
+    width: 100%;
+    margin: 20px 0;
+    accent-color: var(--primary);
+}
+
+button {
+    border: none;
+    border-radius: 11px;
+    padding: 13px;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button.secondary {
+    background: #e5f4fc;
+    color: var(--primary);
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.buttons button {
+    flex: 1;
+}
+
+/* TELAS */
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+/* MENU INFERIOR */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: calc(72px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 -5px 20px #28617d10;
+}
+
+.nav-item {
+    border: none;
+    background: none;
+    color: #8ba2b2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    padding: 8px;
+}
+
+.nav-item .nav-icon {
+    font-size: 21px;
+}
+
+.nav-item.active {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.alert {
+    background: #eff9fe;
+    border: 1px solid #d2eaf6;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #50758b;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="top">
+
+<div class="brand">
+
+<img src="assets/logo-ifpa.jpg"
+alt="IFPA Campus Bragança">
+
+<div>
+<h1>Balança Sinalizadora</h1>
+<p>INSTITUTO FEDERAL DO PARÁ</p>
+</div>
+
+</div>
+
+<div class="connection">
+<span></span> Demonstração
+</div>
+
+</div>
+
+</header>
+
+
+<main>
+
+<!-- INÍCIO -->
+
+<section class="screen active" id="home">
+
+<div class="welcome">
+
+<h2>Olá! Bem-vindo.</h2>
+
+<p>Monitoramento inteligente do seu botijão de gás.</p>
+
+</div>
+
+
+<div class="metrics">
+
+<div class="metric">
+
+<div class="metric-icon">⚖️</div>
+
+<div class="metric-label">Peso atual</div>
+
+<div class="metric-value" id="weight">
+3,20 <small>kg</small>
+</div>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-icon">📊</div>
+
+<div class="metric-label">Nível do gás</div>
+
+<div class="metric-value" id="percentage">
+64%
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+Nível estimado do botijão
+</div>
+
+<div class="level-container">
+
+<div class="level-number" id="levelNumber">
+64%
+</div>
+
+<div class="progress">
+
+<div class="progress-bar" id="progressBar"></div>
+
+</div>
+
+<div class="level-info">
+
+<span>0 kg</span>
+
+<span>5 kg</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+Situação atual
+</div>
+
+<div class="status" id="status">
+● Gás estável
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+Última atualização
+</div>
+
+<strong id="updated">
+Aguardando leitura...
+</strong>
+
+</div>
+
+</section>
+
+
+<!-- MONITORAMENTO -->
+
+<section class="screen" id="monitor">
+
+<h2 class="section-title">
+Monitoramento
+</h2>
+
+<div class="card">
+
+<div class="card-title">
+Histórico de peso
+</div>
+
+<div class="chart-container">
+
+<canvas id="chart"></canvas>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+Informações da leitura
+</div>
+
+<div class="info-row">
+<span>Peso medido</span>
+<strong id="monitorWeight">3,20 kg</strong>
+</div>
+
+<div class="info-row">
+<span>Porcentagem</span>
+<strong id="monitorPercent">64%</strong>
+</div>
+
+<div class="info-row">
+<span>Intervalo</span>
+<strong>1 segundo</strong>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DISPOSITIVO -->
+
+<section class="screen" id="device">
+
+<h2 class="section-title">
+Dispositivo
+</h2>
+
+<div class="card">
+
+<div class="card-title">
+Configuração do sistema
+</div>
+
+<div class="info-row">
+<span>Sensor</span>
+<strong>Célula de carga 5 kg</strong>
+</div>
+
+<div class="info-row">
+<span>Conversor</span>
+<strong>HX711</strong>
+</div>
+
+<div class="info-row">
+<span>Microcontrolador</span>
+<strong>ESP32</strong>
+</div>
+
+<div class="info-row">
+<span>Capacidade</span>
+<strong>5,00 kg</strong>
+</div>
+
+<div class="info-row">
+<span>Comunicação</span>
+<strong>MQTT (previsto)</strong>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+Dispositivo selecionado
+</div>
+
+<select id="resource"
+style="width:100%;padding:13px;border:1px solid var(--border);border-radius:10px">
+
+<option value="gas">Botijão de gás</option>
+
+<option disabled>Caixa-d'água (em desenvolvimento)</option>
+
+<option disabled>Outros dispositivos (em desenvolvimento)</option>
+
+</select>
+
+</div>
+
+</section>
+
+
+<!-- CONFIGURAÇÕES -->
+
+<section class="screen" id="settings">
+
+<h2 class="section-title">
+Configurações
+</h2>
+
+<div class="card">
+
+<div class="card-title">
+Simulação do sensor
+</div>
+
+<p style="font-size:12px;color:var(--muted)">
+Altere o peso para demonstrar o funcionamento do sistema.
+</p>
+
+<div style="margin-top:20px">
+
+<strong id="sliderValue">3,20 kg</strong>
+
+<input
+type="range"
+id="slider"
+min="0"
+max="5"
+step="0.05"
+value="3.2">
+
+</div>
+
+<div class="buttons">
+
+<button id="pauseBtn">
+Pausar
+</button>
+
+<button class="secondary" id="resetBtn">
+Reiniciar
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+Sobre o projeto
+</div>
+
+<p style="font-size:13px;line-height:1.7;color:var(--muted)">
+
+A Balança Sinalizadora é um projeto acadêmico de Internet das Coisas (IoT), desenvolvido para monitorar o peso e estimar o nível de gás por meio de um sensor de carga.
+
+</p>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- NAVEGAÇÃO -->
+
+<nav class="bottom-nav">
+
+<button class="nav-item active" data-screen="home">
+
+<span class="nav-icon">⌂</span>
+
+Início
+
+</button>
+
+
+<button class="nav-item" data-screen="monitor">
+
+<span class="nav-icon">▥</span>
+
+Monitoramento
+
+</button>
+
+
+<button class="nav-item" data-screen="device">
+
+<span class="nav-icon">▣</span>
+
+Dispositivo
+
+</button>
+
+
+<button class="nav-item" data-screen="settings">
+
+<span class="nav-icon">⚙</span>
+
+Configurações
+
+</button>
+
+</nav>
+
+
+<script>
+
+/* CONFIGURAÇÕES */
+
+const MAX_WEIGHT = 5;
+
+let weight = 3.2;
+
+let running = true;
+
+let history = Array(15).fill(3.2);
+
+const slider = document.getElementById("slider");
+
+const canvas = document.getElementById("chart");
+
+const ctx = canvas.getContext("2d");
+
+
+function format(value) {
+
+    return value.toFixed(2).replace(".", ",");
+
+}
+
+
+/* ATUALIZAÇÃO DOS DADOS */
+
+function update(value, record = true) {
+
+    weight = Math.max(0, Math.min(MAX_WEIGHT, value));
+
+    const percent = Math.round(
+        (weight / MAX_WEIGHT) * 100
+    );
+
+    document.getElementById("weight").innerHTML =
+        format(weight) + " <small>kg</small>";
+
+    document.getElementById("percentage").textContent =
+        percent + "%";
+
+    document.getElementById("levelNumber").textContent =
+        percent + "%";
+
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+
+    document.getElementById("monitorWeight").textContent =
+        format(weight) + " kg";
+
+    document.getElementById("monitorPercent").textContent =
+        percent + "%";
+
+    document.getElementById("sliderValue").textContent =
+        format(weight) + " kg";
+
+    slider.value = weight;
+
+
+    const status = document.getElementById("status");
+
+    if (percent < 16) {
+
+        status.textContent = "⚠ Nível baixo de gás";
+
+        status.className = "status danger";
+
+    }
+
+    else if (percent < 90) {
+
+        status.textContent = "● Gás estável";
+
+        status.className = "status";
+
+    }
+
+    else {
+
+        status.textContent = "✓ Nível alto de gás";
+
+        status.className = "status warning";
+
+    }
+
+
+    document.getElementById("updated").textContent =
+        new Date().toLocaleTimeString("pt-BR");
+
+
+    if (record) {
+
+        history.push(weight);
+
+        if (history.length > 25) {
+
+            history.shift();
+
+        }
+
+        drawChart();
+
+    }
+
+}
+
+
+/* GRÁFICO */
+
+function drawChart() {
+
+    const rect = canvas.getBoundingClientRect();
+
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = rect.width * dpr;
+
+    canvas.height = rect.height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const width = rect.width;
+
+    const height = rect.height;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const padding = 25;
+
+    const graphWidth = width - padding * 2;
+
+    const graphHeight = height - 35;
+
+
+    ctx.strokeStyle = "#e1edf4";
+
+    ctx.fillStyle = "#7793a6";
+
+    ctx.font = "10px Arial";
+
+
+    for (let i = 0; i <= 5; i++) {
+
+        const y = 10 + graphHeight -
+            (i / 5) * graphHeight;
+
+        ctx.beginPath();
+
+        ctx.moveTo(padding, y);
+
+        ctx.lineTo(width - 5, y);
+
+        ctx.stroke();
+
+        ctx.fillText(i + " kg", 0, y + 4);
+
+    }
+
+
+    if (history.length < 2) return;
+
+    ctx.beginPath();
+
+    history.forEach((value, index) => {
+
+        const x = padding +
+            index * graphWidth / (history.length - 1);
+
+        const y = 10 + graphHeight -
+            (value / MAX_WEIGHT) * graphHeight;
+
+        if (index === 0) {
+
+            ctx.moveTo(x, y);
+
+        } else {
+
+            ctx.lineTo(x, y);
+
+        }
+
+    });
+
+
+    ctx.strokeStyle = "#1686bd";
+
+    ctx.lineWidth = 3;
+
+    ctx.lineJoin = "round";
+
+    ctx.stroke();
+
+}
+
+
+/* SIMULAÇÃO */
+
+slider.addEventListener("input", function() {
+
+    running = false;
+
+    document.getElementById("pauseBtn").textContent =
+        "Retomar";
+
+    update(Number(this.value));
+
+});
+
+
+document.getElementById("pauseBtn").onclick = function() {
+
+    running = !running;
+
+    this.textContent = running ? "Pausar" : "Retomar";
+
+};
+
+
+document.getElementById("resetBtn").onclick = function() {
+
+    running = true;
+
+    weight = 3.2;
+
+    history = Array(15).fill(3.2);
+
+    document.getElementById("pauseBtn").textContent =
+        "Pausar";
+
+    update(3.2);
+
+};
+
+
+/* NAVEGAÇÃO MOBILE */
+
+document.querySelectorAll(".nav-item").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const screen = this.dataset.screen;
+
+        document.querySelectorAll(".screen").forEach(section => {
+
+            section.classList.remove("active");
+
+        });
+
+        document.getElementById(screen).classList.add("active");
+
+
+        document.querySelectorAll(".nav-item").forEach(item => {
+
+            item.classList.remove("active");
+
+        });
+
+        this.classList.add("active");
+
+
+        if (screen === "monitor") {
+
+            drawChart();
+
+        }
+
+        window.scrollTo(0, 0);
+
+    });
+
+});
+
+
+/* ATUALIZAÇÃO AUTOMÁTICA DEMONSTRATIVA */
+
+setInterval(() => {
+
+    if (running) {
+
+        const variation = (Math.random() - 0.5) * 0.08;
+
+        update(weight + variation);
+
+    }
+
+}, 1000);
+
+
+window.addEventListener("resize", drawChart);
+
+update(weight, false);
+
+drawChart();
+
+</script>
+
+</body>
+</html>
+
+
